@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Siklus Hidrologi — Bahan Ajar Geografi</title>
+<style>
+:root{--navy:#12304a;--blue:#247ba0;--sky:#eaf6fb;--earth:#8b5e3c;--green:#3f7d58;--gold:#e6a23c;--text:#203040;--white:#fff;--muted:#64748b;--shadow:0 10px 30px rgba(18,48,74,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#f6f9fb;color:var(--text);line-height:1.65}
+header{background:linear-gradient(135deg,#12304a,#247ba0);color:white;padding:24px 6%;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #12304a33}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:18px}.brand h1{font-size:1.25rem;margin:0}.brand small{opacity:.82}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}nav a{color:white;text-decoration:none;padding:7px 11px;border-radius:9px;font-size:.88rem;background:#ffffff18}nav a:hover{background:#ffffff30}
+main{max-width:1100px;margin:auto;padding:28px 18px 70px}.hero{background:linear-gradient(135deg,#fff,#eaf6fb);border-radius:24px;padding:46px 34px;box-shadow:var(--shadow);margin-bottom:24px}.hero h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:8px 0 14px;color:var(--navy)}.hero p{max-width:760px;color:#486173}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{padding:6px 11px;border-radius:999px;background:#d9eef6;color:var(--navy);font-size:.82rem;font-weight:700}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}.btn.secondary{background:#e9eef2;color:var(--navy)}.btn.green{background:var(--green)}
+section{scroll-margin-top:125px;margin:32px 0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:15px}.section-title h2{margin:0;color:var(--navy)}.section-title p{margin:0;color:var(--muted)}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:var(--shadow);margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px}.mini{background:#f8fbfc;border:1px solid #e3edf2;border-radius:14px;padding:16px}.mini h3{margin-top:0;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:9px 13px;border:1px solid #cbdce4;background:#fff;border-radius:10px;cursor:pointer;font-weight:700}.tab.active{background:var(--navy);color:#fff}.tab-panel{display:none}.tab-panel.active{display:block}
+.callout{border-left:5px solid var(--gold);background:#fff8ea;padding:15px 17px;border-radius:8px}.concept{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}.concept div{background:#eef7fa;padding:15px;border-radius:14px;font-weight:700}.arrow{font-size:1.5rem;color:var(--blue)}
+.data-table{width:100%;border-collapse:collapse;background:white;border-radius:12px;overflow:hidden}.data-table th,.data-table td{padding:10px;border-bottom:1px solid #e7edf0;text-align:left}.data-table th{background:#edf6f9;color:var(--navy)}
+.question{border:1px solid #e1e9ee;border-radius:14px;padding:17px;margin:12px 0;background:#fff}.question label{display:block;padding:7px 9px;border-radius:8px}.question label:hover{background:#f3f8fa}.feedback{margin-top:9px;font-weight:700}.hidden{display:none}.nht-number{display:flex;gap:10px;flex-wrap:wrap}.number{font-size:1.4rem;font-weight:800;background:#edf6f9;color:var(--navy);padding:15px 20px;border-radius:12px}
+input[type=text],textarea,select{width:100%;padding:10px;border:1px solid #cbd8df;border-radius:9px;font:inherit;margin-top:5px}textarea{min-height:100px}
+footer{background:var(--navy);color:#dceaf0;padding:30px 6%;text-align:center}.score{font-size:1.4rem;font-weight:800;color:var(--green)}
+.progress{height:9px;background:#e4edf1;border-radius:99px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--blue);transition:.3s}
+@media(max-width:650px){.hero{padding:30px 20px}.concept{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}header{position:relative}.brand{align-items:flex-start;flex-direction:column}}
+
+.lesson-figure{margin:16px 0 8px;background:#f0f9ff;border:1px solid #d8eaf3;border-radius:15px;padding:10px;text-align:center}
+.lesson-figure svg{display:block;width:100%;max-height:235px;margin:auto}
+.lesson-figure figcaption{font-size:.88rem;color:#526777;margin-top:7px}
+.prompt-card{border:1px solid #f2d49a;background:#fff8e8;border-radius:16px;padding:20px;margin:18px 0}
+.prompt-card h3{margin-top:0;color:#744210}
+
+
+.more-materials{margin:28px 0}
+.more-materials .material-card{background:#fff;border-radius:18px;padding:22px;margin:16px 0;box-shadow:var(--shadow)}
+.more-materials h3{color:var(--navy);margin-top:0}
+.more-materials .keypoint{background:#eef7fa;border-left:4px solid var(--blue);padding:12px 15px;border-radius:8px;margin:12px 0}
+.more-materials figure{margin:14px 0;background:#f0f9ff;border:1px solid #d8eaf3;border-radius:15px;padding:10px;text-align:center}
+.more-materials figure svg{display:block;width:100%;max-height:250px;margin:auto}
+.more-materials figcaption{font-size:.88rem;color:#526777;margin-top:7px}
+.more-materials .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.more-materials .term{padding:14px;background:#f8fbfc;border:1px solid #e3edf2;border-radius:12px}
+
+</style>
+
+<style>
+/* ===== GeoExplore Interactive Upgrade ===== */
+:root{--gx-primary:#2563eb;--gx-dark:#0f172a;--gx-soft:#eff6ff;--gx-line:#dbeafe}
+.gx-lab{margin:28px 0;padding:22px;border:1px solid var(--gx-line);border-radius:20px;background:linear-gradient(135deg,#f8fbff,#ffffff)}
+.gx-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.gx-card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:16px}
+.gx-title{font-weight:800;color:var(--gx-dark);margin:0 0 6px}
+.gx-muted{color:#64748b;font-size:.92rem}
+.gx-btn{border:0;border-radius:10px;padding:10px 14px;background:var(--gx-primary);color:#fff;font-weight:700;cursor:pointer;margin:4px}
+.gx-btn.secondary{background:#e2e8f0;color:#0f172a}
+.gx-btn:disabled{opacity:.5;cursor:not-allowed}
+.gx-controls{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.gx-svg{width:100%;height:auto;border-radius:14px;background:linear-gradient(#dff4ff,#f8fafc)}
+.gx-chip{display:inline-block;padding:5px 9px;border-radius:999px;background:#eff6ff;color:#1d4ed8;font-size:.82rem;font-weight:700}
+.gx-feedback{min-height:24px;margin-top:8px;font-weight:700}
+.gx-pulse{animation:gxPulse 1.6s ease-in-out infinite}
+.gx-float{animation:gxFloat 3s ease-in-out infinite}
+.gx-shake{animation:gxShake .55s ease-in-out}
+.gx-rise{animation:gxRise 1.4s ease-out infinite}
+@keyframes gxPulse{50%{opacity:.55}}
+@keyframes gxFloat{50%{transform:translateY(-7px)}}
+@keyframes gxShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+@keyframes gxRise{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-35px);opacity:0}}
+@media(max-width:760px){.gx-grid{grid-template-columns:1fr}.gx-lab{padding:14px}}
+@media(prefers-reduced-motion:reduce){.gx-pulse,.gx-float,.gx-shake,.gx-rise{animation:none!important}}
+</style>
+
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}header{top:env(safe-area-inset-top,0px)}</style>
+</head>
+<body>
+<div style="margin:14px 0;padding:12px 16px;border-radius:14px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;font-weight:700">
+✨ ✨ Bahan ajar interaktif: mempelajari tahapan siklus hidrologi melalui ilustrasi, simulasi, dan aktivitas penemuan konsep.
+</div>
+<div style="margin:10px 0 18px;padding:12px 16px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0;color:#334155"><div style="font-weight:800;font-size:1rem;">Dibuat oleh: Ayumi Anggriani Zainal</div><div style="font-size:.92rem;margin-top:3px;">NIM: A35124133</div><div style="font-size:.92rem;margin-top:3px;">Kelas: A</div></div>
+
+
+<header>
+  <div class="brand">
+    <div><h1>💧 Siklus Hidrologi</h1><small>Bahan Ajar Interaktif Geografi</small></div>
+    <div class="badges"><span class="badge">Hidrologi</span><span class="badge">Discovery Learning</span></div>
+  </div>
+  <nav>
+    <a href="#petunjuk">Petunjuk</a><a href="#pemantik">Pertanyaan Pemantik</a><a href="#tujuan">Tujuan</a><a href="#hidrologi">Hidrologi</a><a href="#explore">Eksplorasi Siklus</a><a href="#materi-lanjutan">Materi Lengkap</a><a href="#discovery">Discovery Learning</a><a href="#geocase">Studi Kasus</a><a href="#evaluasi">Evaluasi</a><a href="#refleksi">Refleksi</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="beranda">
+  <div class="badges"><span class="badge">SMA/MA • Fase E</span><span class="badge">Discovery Learning</span></div>
+  <h2>Siklus Hidrologi</h2>
+  <h3>Memahami Hidrologi melalui pengamatan, eksplorasi data, penemuan konsep, dan diskusi Discovery Learning.</h3>
+  <p>Gunakan bahan ajar ini untuk mengamati fenomena air di lingkungan, merumuskan pertanyaan, mengumpulkan informasi, menemukan konsep hidrologi, dan menyimpulkan hasil pembelajaran.</p>
+  <a class="btn" href="#petunjuk">Mulai Belajar →</a>
+</section>
+
+<section id="petunjuk">
+<div class="section-title"><div><h2>📌 Petunjuk Penggunaan</h2><p>Ikuti alur dari atas ke bawah.</p></div></div>
+<div class="card grid">
+ <div class="mini"><h3>1. Amati</h3><p>Amati fenomena hidrologi, ilustrasi, dan data yang diberikan.</p></div>
+ <div class="mini"><h3>2. Eksplorasi</h3><p>Kumpulkan informasi dan temukan pola atau hubungan dari data.</p></div>
+ <div class="mini"><h3>3. Diskusi Penemuan</h3><p>Diskusikan hasil pengamatan dan temuan bersama kelompok.</p></div>
+ <div class="mini"><h3>4. Jawab</h3><p>Sampaikan hasil temuan dan simpulan kelompok kepada kelas.</p></div>
+</div>
+<div class="callout"><b>Catatan guru:</b> bagian HydroExplore dapat dipadukan dengan peta digital, data curah hujan, atau pengamatan lingkungan sekitar.</div>
+</section>
+
+<section id="tujuan">
+<div class="section-title"><div><h2>🎯 Tujuan Pembelajaran</h2></div></div>
+<div class="card">
+<ol>
+<li>Menjelaskan pengertian dan ruang lingkup hidrologi serta siklus hidrologi.</li>
+<li>Mengidentifikasi tahapan siklus hidrologi dan faktor yang memengaruhi pergerakan air di permukaan bumi.</li>
+<li>Menganalisis hubungan antara curah hujan, infiltrasi, limpasan permukaan, dan kondisi lingkungan.</li>
+<li>Menghubungkan proses hidrologi dengan ketersediaan air, banjir, kekeringan, dan kehidupan manusia.</li>
+<li>Mengomunikasikan hasil penemuan konsep hidrologi melalui diskusi dan presentasi kelompok.</li>
+</ol>
+</div>
+</section>
+
+
+<section id="pemantik">
+<div class="section-title"><div><h2>💭 Pertanyaan Pemantik</h2><p>Diskusikan sebelum mempelajari materi.</p></div></div>
+<div class="prompt-card">
+<h3>Mulai dari fenomena di sekitar kita</h3>
+<figure class="lesson-figure">
+<svg viewBox="0 0 700 220" role="img" aria-label="Ilustrasi siklus air dengan matahari, awan, hujan, bukit, sungai dan tumbuhan">
+<rect width="700" height="220" rx="12" fill="#e0f2fe"/>
+<circle cx="620" cy="42" r="25" fill="#fbbf24"/>
+<path d="M0 160 Q110 110 230 160 T470 150 T700 155 V220 H0Z" fill="#86efac"/>
+<path d="M0 188 Q130 172 250 195 T500 185 T700 195 V220 H0Z" fill="#38bdf8"/>
+<g fill="#94a3b8"><circle cx="245" cy="54" r="25"/><circle cx="278" cy="44" r="32"/><circle cx="313" cy="57" r="24"/><rect x="230" y="55" width="105" height="25" rx="12"/></g>
+<g stroke="#2563eb" stroke-width="4" stroke-linecap="round"><path d="M250 88 l-7 16"/><path d="M276 91 l-7 16"/><path d="M302 88 l-7 16"/></g>
+<path d="M65 150 L120 85 L175 150Z" fill="#65a30d"/><path d="M120 85 L139 113 L120 107 L105 119Z" fill="#f8fafc"/>
+<g stroke="#166534" stroke-width="5" stroke-linecap="round"><path d="M540 165 v-34"/><path d="M540 144 l-16 -12"/><path d="M540 150 l17 -16"/></g><circle cx="524" cy="128" r="13" fill="#22c55e"/><circle cx="555" cy="131" r="14" fill="#16a34a"/>
+<text x="30" y="25" fill="#164e63" font-size="15" font-weight="700">Air bergerak dari bumi ke atmosfer dan kembali lagi</text>
+</svg>
+<figcaption>Ilustrasi sederhana peredaran air di alam.</figcaption>
+</figure>
+<ol>
+<li>Mengapa kawasan penuh beton lebih mudah tergenang daripada kawasan bervegetasi? Kaitkan dengan infiltrasi dan limpasan permukaan.</li>
+<li>Jika infiltrasi di kawasan itu terus berkurang, apa dampaknya terhadap cadangan air tanah dan sumur saat kemarau? Mengapa?</li>
+<li>Jika perumahan tetap harus dibangun, upaya apa yang kamu usulkan agar air hujan tetap dapat meresap? Berikan alasanmu.</li>
+</ol>
+<p><b>Petunjuk:</b> Sampaikan dugaan awal berdasarkan pengalaman sehari-hari. Jawaban akan diperiksa kembali setelah mempelajari materi.</p>
+</div>
+</section>
+
+<section id="hidrologi">
+<div class="section-title"><div><h2>💧 Hidrologi</h2><p>Mempelajari air, pergerakan, persebaran, dan prosesnya di bumi.</p></div></div>
+<div class="tabs">
+<button class="tab active" onclick="tab('hidrologi','hyd1',this)">Konsep</button>
+<button class="tab" onclick="tab('hidrologi','hyd2',this)">Siklus Air</button>
+<button class="tab" onclick="tab('hidrologi','hyd3',this)">Air Permukaan & Tanah</button>
+<button class="tab" onclick="tab('hidrologi','hyd4',this)">Manfaat & Permasalahan</button>
+</div>
+<div id="hyd1" class="tab-panel active card"><h3>Konsep Dasar Hidrologi</h3><p><b>Hidrologi</b> adalah ilmu yang mempelajari air di bumi, termasuk keberadaan, pergerakan, persebaran, sifat, serta hubungan air dengan lingkungan. Air terus mengalami perubahan tempat dan bentuk melalui berbagai proses dalam siklus hidrologi.</p><figure class="lesson-figure"><svg viewBox="0 0 620 180" role="img" aria-label="Ilustrasi air di atmosfer, permukaan bumi dan bawah tanah"><rect width="620" height="180" rx="12" fill="#e0f2fe"/><path d="M0 125 Q150 105 300 130 T620 120 V180 H0Z" fill="#86efac"/><path d="M0 151 H620 V180 H0Z" fill="#b08968"/><g fill="#fff"><circle cx="170" cy="45" r="20"/><circle cx="197" cy="39" r="26"/><circle cx="225" cy="47" r="19"/></g><path d="M50 120 Q100 95 150 120 T250 120" fill="none" stroke="#0284c7" stroke-width="8"/><path d="M340 151 Q390 135 440 151 T540 151" fill="none" stroke="#0284c7" stroke-width="6"/><text x="310" y="35" fill="#164e63" font-size="16" font-weight="700">Atmosfer</text><text x="35" y="105" fill="#164e63" font-size="14">Sungai</text><text x="380" y="173" fill="#fff" font-size="13">Air tanah</text></svg><figcaption>Hidrologi mengkaji air di atmosfer, permukaan bumi, dan bawah tanah.</figcaption></figure><div class="concept"><div>Air di Atmosfer</div><span class="arrow">↔</span><div>Air di Permukaan & Bawah Tanah</div></div></div>
+<div id="hyd2" class="tab-panel card"><h3>Siklus Hidrologi</h3><p>Siklus hidrologi merupakan peredaran air yang berlangsung terus-menerus antara atmosfer, permukaan bumi, dan bawah permukaan. Proses utamanya meliputi evaporasi, transpirasi, kondensasi, presipitasi, infiltrasi, dan limpasan.</p><figure class="lesson-figure"><svg viewBox="0 0 620 230" role="img" aria-label="Diagram siklus hidrologi"><rect width="620" height="230" rx="12" fill="#e0f2fe"/><circle cx="555" cy="35" r="23" fill="#fbbf24"/><path d="M0 170 L110 105 L205 170 L310 145 L420 170 L520 125 L620 165 V230 H0Z" fill="#86efac"/><path d="M0 195 Q100 180 210 200 T420 195 T620 205 V230 H0Z" fill="#38bdf8"/><g fill="#94a3b8"><circle cx="235" cy="45" r="22"/><circle cx="267" cy="37" r="29"/><circle cx="300" cy="47" r="21"/></g><g stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round"><path d="M115 145 Q115 90 180 70"/><path d="M322 70 Q390 80 430 135"/><path d="M480 185 Q390 210 300 190"/></g><g fill="#164e63" font-size="13" font-weight="700"><text x="65" y="80">Evaporasi</text><text x="245" y="88">Kondensasi</text><text x="425" y="110">Presipitasi</text><text x="360" y="218">Aliran kembali</text></g></svg><figcaption>Air menguap, membentuk awan, turun sebagai hujan, lalu kembali melalui aliran permukaan atau tanah.</figcaption></figure><div class="grid">
+<div class="mini"><h3>Evaporasi</h3><figure class="lesson-figure"><svg viewBox="0 0 220 100" role="img" aria-label="Matahari menguapkan air"><rect width="220" height="100" rx="10" fill="#e0f2fe"/><circle cx="178" cy="24" r="14" fill="#fbbf24"/><path d="M0 72 Q55 60 110 72 T220 72 V100 H0Z" fill="#38bdf8"/><g stroke="#0284c7" stroke-width="3" fill="none"><path d="M70 67 Q60 48 75 37"/><path d="M105 67 Q95 48 110 37"/><path d="M140 67 Q130 48 145 37"/></g></svg></figure><p>Evaporasi adalah perubahan air cair menjadi uap air akibat menerima energi panas, terutama dari matahari. Proses ini terjadi pada laut, danau, sungai, genangan, dan permukaan tanah yang basah. Uap air kemudian naik ke atmosfer.</p></div>
+<div class="mini"><h3>Transpirasi</h3><figure class="lesson-figure"><svg viewBox="0 0 220 100" role="img" aria-label="Tumbuhan melepaskan uap air"><rect width="220" height="100" rx="10" fill="#e0f2fe"/><path d="M0 78 H220 V100 H0Z" fill="#86efac"/><path d="M110 80 V42" stroke="#166534" stroke-width="5"/><ellipse cx="92" cy="48" rx="18" ry="9" fill="#22c55e" transform="rotate(30 92 48)"/><ellipse cx="128" cy="37" rx="18" ry="9" fill="#16a34a" transform="rotate(-30 128 37)"/><path d="M110 33 Q100 22 110 12 M125 42 Q140 28 132 17" stroke="#0284c7" stroke-width="2" fill="none" stroke-dasharray="4 3"/></svg></figure><p>Transpirasi adalah pelepasan uap air dari tumbuhan, terutama melalui stomata pada daun. Air yang diserap akar bergerak ke bagian tumbuhan dan sebagian dilepaskan ke udara. Karena itu, vegetasi ikut berperan dalam perpindahan air ke atmosfer.</p></div>
+<div class="mini"><h3>Kondensasi</h3><figure class="lesson-figure"><svg viewBox="0 0 220 100" role="img" aria-label="Titik air berkumpul membentuk awan"><rect width="220" height="100" rx="10" fill="#e0f2fe"/><g fill="#94a3b8"><circle cx="75" cy="50" r="22"/><circle cx="108" cy="40" r="28"/><circle cx="140" cy="52" r="21"/><rect x="64" y="49" width="87" height="24" rx="12"/></g><g fill="#0284c7"><circle cx="80" cy="25" r="3"/><circle cx="105" cy="15" r="3"/><circle cx="132" cy="25" r="3"/></g></svg></figure><p>Kondensasi adalah proses perubahan uap air menjadi butir-butir air kecil ketika udara mendingin. Butir air atau kristal es yang berkumpul dapat membentuk awan. Kondensasi berperan penting dalam mempersiapkan air di atmosfer sebelum turun sebagai presipitasi.</p></div>
+<div class="mini"><h3>Presipitasi</h3><figure class="lesson-figure"><svg viewBox="0 0 220 100" role="img" aria-label="Awan menurunkan hujan"><rect width="220" height="100" rx="10" fill="#e0f2fe"/><g fill="#94a3b8"><circle cx="75" cy="30" r="19"/><circle cx="105" cy="24" r="25"/><circle cx="135" cy="32" r="18"/></g><g stroke="#2563eb" stroke-width="3" stroke-linecap="round"><path d="M75 56 l-5 13"/><path d="M103 55 l-5 13"/><path d="M130 56 l-5 13"/><path d="M153 55 l-5 13"/></g><path d="M0 82 H220" stroke="#22c55e" stroke-width="8"/></svg></figure><p>Presipitasi adalah jatuhnya air dari atmosfer ke permukaan bumi. Bentuknya dapat berupa hujan, salju, atau hujan es, bergantung pada kondisi atmosfer. Di wilayah tropis seperti Indonesia, presipitasi umumnya berupa hujan yang mengisi sungai, danau, tanah, serta waduk.</p></div>
+<div class="mini"><h3>Infiltrasi</h3><figure class="lesson-figure"><svg viewBox="0 0 220 100" role="img" aria-label="Air meresap ke dalam tanah"><rect width="220" height="100" rx="10" fill="#e0f2fe"/><rect y="48" width="220" height="52" fill="#b08968"/><path d="M0 48 H220" stroke="#22c55e" stroke-width="7"/><g stroke="#0284c7" stroke-width="3" stroke-linecap="round"><path d="M70 20 V65"/><path d="M110 20 V72"/><path d="M150 20 V65"/></g><path d="M64 58 l6 8 6 -8 M104 65 l6 8 6 -8 M144 58 l6 8 6 -8" stroke="#0284c7" stroke-width="3" fill="none"/></svg></figure><p>Infiltrasi adalah masuknya air dari permukaan ke dalam tanah melalui pori-pori tanah. Besarnya dipengaruhi oleh jenis dan kelembapan tanah, tutupan vegetasi, kemiringan lereng, serta intensitas hujan. Infiltrasi membantu mengisi cadangan air tanah dan dapat mengurangi limpasan permukaan.</p></div>
+<div class="mini"><h3>Limpasan Permukaan</h3><figure class="lesson-figure"><svg viewBox="0 0 220 100" role="img" aria-label="Air hujan mengalir di atas permukaan"><rect width="220" height="100" rx="10" fill="#e0f2fe"/><path d="M0 45 L220 70 V100 H0Z" fill="#9ca3af"/><path d="M25 50 Q85 65 165 77" stroke="#0284c7" stroke-width="6" fill="none"/><path d="M155 67 l12 10 -14 3" fill="#0284c7"/><g stroke="#2563eb" stroke-width="2"><path d="M65 15 l-5 12"/><path d="M100 18 l-5 12"/><path d="M135 20 l-5 12"/></g></svg></figure><p>Limpasan permukaan adalah air hujan yang mengalir di atas permukaan tanah ketika air tidak sempat meresap seluruhnya. Limpasan dapat meningkat saat hujan deras, tanah jenuh air, vegetasi sedikit, atau permukaan tertutup aspal dan beton. Limpasan yang besar dapat menambah aliran sungai dan memicu genangan atau banjir.</p></div>
+</div></div>
+<div id="hyd3" class="tab-panel card"><h3>Air Permukaan dan Air Tanah</h3><div class="grid"><div class="mini"><h3>Air Permukaan</h3><p>Air yang berada di permukaan bumi seperti sungai, danau, rawa, dan waduk.</p><figure class="lesson-figure"><svg viewBox="0 0 620 190" role="img" aria-label="Perbandingan air permukaan dan air tanah"><rect width="620" height="190" rx="12" fill="#e0f2fe"/><path d="M0 85 Q130 60 260 88 T620 78 V190 H0Z" fill="#86efac"/><path d="M0 120 H620 V190 H0Z" fill="#b08968"/><path d="M0 143 Q150 128 300 145 T620 140 V190 H0Z" fill="#60a5fa"/><path d="M45 98 Q95 83 145 98 T245 98" stroke="#0284c7" stroke-width="9" fill="none"/><path d="M360 145 Q410 132 460 145 T590 145" stroke="#0284c7" stroke-width="8" fill="none"/><text x="48" y="55" font-size="16" font-weight="700" fill="#164e63">Air permukaan</text><text x="360" y="177" font-size="15" font-weight="700" fill="#fff">Air tanah</text></svg><figcaption>Air permukaan terlihat di sungai atau danau, sedangkan air tanah tersimpan di pori tanah dan rekahan batuan.</figcaption></figure></div><div class="mini"><h3>Air Tanah</h3><p>Air yang tersimpan dan bergerak di bawah permukaan tanah melalui pori dan rekahan batuan. Air hujan meresap ke dalam tanah melalui proses infiltrasi, kemudian bergerak lebih dalam melalui perkolasi. Sebagian air tersimpan pada lapisan yang dapat menampung dan mengalirkan air, yang disebut akuifer. Air tanah dapat dimanfaatkan melalui sumur dan dapat keluar secara alami sebagai mata air.</p><figure class="lesson-figure"><svg viewBox="0 0 620 250" role="img" aria-label="Penampang air tanah, infiltrasi, sumur, dan lapisan akuifer"><rect width="620" height="250" rx="12" fill="#e0f2fe"/><rect y="82" width="620" height="42" fill="#86efac"/><rect y="124" width="620" height="48" fill="#c9a27e"/><rect y="172" width="620" height="54" fill="#60a5fa"/><rect y="226" width="620" height="24" fill="#a16207"/><path d="M0 82 Q100 70 200 82 T400 82 T620 82" stroke="#15803d" stroke-width="4" fill="none"/><g stroke="#0284c7" stroke-width="4" stroke-linecap="round"><path d="M105 34 V108"/><path d="M145 28 V108"/><path d="M185 38 V108"/></g><g fill="#0284c7"><path d="M97 101 l8 10 8 -10"/><path d="M137 101 l8 10 8 -10"/><path d="M177 101 l8 10 8 -10"/></g><path d="M430 45 V195" stroke="#78350f" stroke-width="14"/><path d="M430 172 V218" stroke="#dbeafe" stroke-width="8"/><path d="M412 45 H448" stroke="#78350f" stroke-width="8"/><path d="M430 192 V218" stroke="#0284c7" stroke-width="8"/><g fill="#164e63" font-size="14" font-weight="700"><text x="28" y="23">Air hujan</text><text x="28" y="146">Lapisan tanah</text><text x="28" y="202">Akuifer (penyimpan air)</text><text x="455" y="54">Sumur</text></g><text x="210" y="64" fill="#0369a1" font-size="13">Infiltrasi</text><path d="M270 69 L200 105" stroke="#0369a1" stroke-width="2" fill="none"/><text x="455" y="208" fill="#fff" font-size="13" font-weight="700">Air tanah</text></svg><figcaption>Air hujan meresap ke dalam tanah dan terkumpul pada lapisan yang dapat menyimpan serta mengalirkan air (akuifer). Sumur dapat digunakan untuk mengambil air tanah.</figcaption></figure></div></div><div class="callout"><b>Ide kunci:</b> kondisi tanah, tutupan lahan, kemiringan lereng, dan intensitas hujan dapat memengaruhi infiltrasi serta limpasan.</div></div>
+<div id="hyd4" class="tab-panel card"><h3>Manfaat dan Permasalahan Air</h3><p>Air diperlukan untuk kebutuhan rumah tangga, pertanian, industri, ekosistem, dan berbagai aktivitas manusia. Namun, perubahan lingkungan dapat memicu masalah seperti banjir, kekeringan, pencemaran air, dan berkurangnya ketersediaan air.</p><figure class="lesson-figure"><svg viewBox="0 0 620 180" role="img" aria-label="Ilustrasi manfaat air dan risiko banjir serta kekeringan"><rect width="620" height="180" rx="12" fill="#e0f2fe"/><rect x="0" y="112" width="300" height="68" fill="#86efac"/><rect x="320" y="112" width="300" height="68" fill="#d6b98c"/><path d="M0 145 Q70 130 145 145 T300 145" stroke="#0284c7" stroke-width="10" fill="none"/><path d="M320 148 L360 125 L400 148 L440 125 L480 148 L520 125 L560 148" stroke="#a16207" stroke-width="3" fill="none"/><g fill="#166534"><rect x="65" y="70" width="12" height="45"/><circle cx="71" cy="65" r="24" fill="#22c55e"/><rect x="180" y="80" width="10" height="35"/><circle cx="185" cy="74" r="20" fill="#16a34a"/></g><g fill="#64748b"><rect x="400" y="75" width="50" height="38"/><path d="M392 75 L425 48 L458 75Z"/></g><text x="30" y="25" font-size="15" font-weight="700" fill="#164e63">Air mendukung kehidupan</text><text x="380" y="25" font-size="15" font-weight="700" fill="#92400e">Kekurangan air / kekeringan</text></svg><figcaption>Air bermanfaat bagi kehidupan, tetapi kelebihan atau kekurangannya dapat menimbulkan masalah.</figcaption></figure><div class="grid"><div class="mini"><h3>Banjir</h3><figure class="lesson-figure"><svg viewBox="0 0 220 95" role="img" aria-label="Rumah dan jalan tergenang banjir"><rect width="220" height="95" rx="10" fill="#e0f2fe"/><path d="M0 55 H220 V95 H0Z" fill="#38bdf8"/><path d="M45 55 V30 H85 V55 M35 30 L65 12 L95 30" stroke="#92400e" stroke-width="5" fill="#fbbf24"/><path d="M0 65 Q55 58 110 65 T220 65" stroke="#0284c7" stroke-width="3" fill="none"/></svg></figure><p>Banjir terjadi ketika air menggenangi wilayah yang biasanya kering. Penyebabnya dapat berupa hujan berintensitas tinggi, sungai yang meluap, saluran drainase tersumbat, dan berkurangnya daerah resapan. Pengelolaan sampah, perbaikan drainase, perlindungan vegetasi, dan penambahan ruang resapan dapat membantu mengurangi risikonya.</p></div><div class="mini"><h3>Kekeringan</h3><figure class="lesson-figure"><svg viewBox="0 0 220 95" role="img" aria-label="Tanah retak saat kekeringan"><rect width="220" height="95" rx="10" fill="#fef3c7"/><path d="M0 42 H220 V95 H0Z" fill="#d6b98c"/><g stroke="#92400e" stroke-width="2" fill="none"><path d="M30 50 l18 14 -8 20 M48 64 l25 -4 15 18 M120 45 l-10 20 20 12 10 -15 M170 48 l-8 18 20 16"/></g><circle cx="185" cy="20" r="12" fill="#fbbf24"/></svg></figure><p>Kekeringan adalah keadaan ketika ketersediaan air berkurang sehingga tidak cukup memenuhi kebutuhan dalam periode tertentu. Kondisi ini dapat berkaitan dengan musim kemarau yang panjang, curah hujan rendah, serta penggunaan air yang tidak seimbang. Penghematan air, penampungan air hujan, dan perlindungan daerah resapan merupakan beberapa langkah untuk menghadapi kekeringan.</p></div></div></div>
+</section>
+<section id="explore">
+<div class="section-title"><div><h2>🔎 Eksplorasi Siklus Hidrologi</h2><p>Eksplorasi data dan fenomena hidrologi.</p></div></div>
+<div class="card">
+<h3>Eksplorasi Curah Hujan</h3>
+<p>Amati data simulasi berikut. Gunakan data untuk menemukan hubungan antara curah hujan dan kondisi air di suatu wilayah.</p>
+<table class="data-table"><tr><th>Wilayah</th><th>Curah Hujan</th><th>Kondisi Permukaan</th><th>Potensi Limpasan</th></tr>
+<tr><td>A</td><td>45 mm</td><td>Banyak vegetasi</td><td>Rendah</td></tr>
+<tr><td>B</td><td>120 mm</td><td>Permukaan didominasi bangunan</td><td>Tinggi</td></tr>
+<tr><td>C</td><td>80 mm</td><td>Tanah cukup terbuka</td><td>Sedang</td></tr></table>
+<p><b>Tugas:</b> Temukan pola dari data dan jelaskan faktor yang dapat memengaruhi banyaknya limpasan permukaan.</p>
+</div>
+<div class="card">
+<h3>Eksplorasi Siklus Hidrologi</h3>
+<div class="concept"><div>☀️ Pemanasan</div><span class="arrow">→</span><div>💨 Evaporasi</div></div>
+<div class="concept" style="margin-top:10px"><div>☁️ Kondensasi</div><span class="arrow">→</span><div>🌧️ Presipitasi</div></div>
+<div class="concept" style="margin-top:10px"><div>🌱 Infiltrasi</div><span class="arrow">↔</span><div>🌊 Limpasan</div></div>
+<p><b>Pertanyaan penemuan:</b> Bagaimana perubahan tutupan lahan dapat memengaruhi keseimbangan antara infiltrasi dan limpasan?</p>
+</div>
+</section>
+
+
+<section id="materi-lanjutan" class="more-materials">
+<div class="section-title"><div><h2>📚 Materi Lengkap: Siklus Hidrologi</h2><p>Penjelasan lebih mendalam untuk memahami perjalanan air di bumi.</p></div></div>
+
+<div class="material-card">
+<h3>1. Pengertian Siklus Hidrologi</h3>
+<p>Siklus hidrologi adalah proses peredaran air secara terus-menerus dari permukaan bumi menuju atmosfer dan kembali lagi ke permukaan bumi. Perjalanan air ini berlangsung melalui proses penguapan, pembentukan awan, turunnya hujan, peresapan ke dalam tanah, serta aliran air menuju sungai dan laut. Air tidak selalu berada di tempat atau bentuk yang sama, tetapi terus berpindah mengikuti kondisi alam.</p>
+<p>Energi matahari menjadi penggerak utama penguapan, sedangkan gravitasi membantu air jatuh sebagai hujan dan mengalir dari tempat yang lebih tinggi ke tempat yang lebih rendah. Siklus ini penting karena membantu mendistribusikan air ke berbagai wilayah, mengisi cadangan air tanah, mempertahankan aliran sungai, dan mendukung kehidupan tumbuhan, hewan, serta manusia.</p>
+<figure><svg viewBox="0 0 700 230" role="img" aria-label="Gambaran umum siklus hidrologi"><rect width="700" height="230" rx="12" fill="#e0f2fe"/><circle cx="625" cy="36" r="24" fill="#fbbf24"/><path d="M0 170 L95 110 L185 168 L300 135 L410 170 L520 125 L700 165 V230 H0Z" fill="#86efac"/><path d="M0 200 Q110 183 220 202 T450 198 T700 205 V230 H0Z" fill="#38bdf8"/><g fill="#94a3b8"><circle cx="270" cy="48" r="24"/><circle cx="305" cy="38" r="31"/><circle cx="342" cy="49" r="23"/></g><g stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round"><path d="M120 150 Q130 90 220 65"/><path d="M365 70 Q450 80 495 142"/><path d="M535 184 Q430 218 315 198"/></g><g fill="#164e63" font-size="14" font-weight="700"><text x="65" y="78">Penguapan</text><text x="270" y="93">Awan</text><text x="460" y="105">Hujan</text><text x="375" y="220">Aliran air kembali</text></g></svg><figcaption>Air berpindah melalui atmosfer, daratan, perairan, dan bawah permukaan bumi.</figcaption></figure>
+<div class="keypoint"><b>Inti materi:</b> jumlah air di bumi terus mengalami peredaran. Air dapat berubah bentuk dan berpindah tempat, tetapi proses siklusnya berlangsung berulang-ulang.</div>
+</div>
+
+<div class="material-card">
+<h3>2. Tahapan Siklus Hidrologi</h3>
+<p>Siklus hidrologi terdiri atas beberapa proses yang saling berkaitan. Urutannya tidak selalu sama persis di setiap tempat, karena sebagian air dapat meresap ke tanah, sebagian mengalir di permukaan, dan sebagian kembali ke atmosfer melalui penguapan.</p>
+<div class="two-col">
+<div class="term"><h4>Evaporasi (penguapan)</h4><p>Evaporasi terjadi ketika air di laut, danau, sungai, waduk, atau genangan menerima panas dan berubah menjadi uap air. Suhu, sinar matahari, angin, dan luas permukaan air memengaruhi cepat lambatnya penguapan. Uap air kemudian bercampur dengan udara dan bergerak ke atmosfer.</p></div>
+<div class="term"><h4>Transpirasi</h4><p>Transpirasi adalah pelepasan uap air dari tumbuhan, terutama melalui stomata pada daun. Akar menyerap air dari tanah, air tersebut digunakan untuk proses kehidupan tumbuhan, dan sebagian dilepaskan ke udara. Penguapan dari permukaan tanah dan transpirasi tumbuhan sering dibahas bersama sebagai evapotranspirasi.</p></div>
+<div class="term"><h4>Kondensasi</h4><p>Kondensasi merupakan perubahan uap air menjadi butiran air kecil atau kristal es ketika udara lembap mengalami pendinginan. Butiran tersebut berkumpul dan membentuk awan. Awan tidak selalu langsung menghasilkan hujan; pembentukan hujan bergantung pada pertumbuhan butir air atau kristal es hingga cukup besar untuk jatuh.</p></div>
+<div class="term"><h4>Adveksi</h4><p>Adveksi adalah perpindahan uap air atau awan secara mendatar oleh angin. Proses ini membantu memindahkan kelembapan dari lautan ke daratan atau dari satu wilayah ke wilayah lain. Karena itu, hujan dapat turun jauh dari tempat sebagian uap air awalnya menguap.</p></div>
+<div class="term"><h4>Presipitasi</h4><p>Presipitasi adalah jatuhnya air dari atmosfer ke permukaan bumi, misalnya sebagai hujan, salju, atau hujan es. Di Indonesia, bentuk yang paling umum adalah hujan. Jumlah dan intensitas hujan berpengaruh terhadap kelembapan tanah, debit sungai, ketersediaan air, serta risiko genangan dan banjir.</p></div>
+<div class="term"><h4>Infiltrasi dan perkolasi</h4><p>Infiltrasi adalah masuknya air dari permukaan ke dalam tanah. Setelah masuk, air dapat bergerak lebih jauh ke lapisan tanah yang lebih dalam melalui perkolasi. Sebagian air disimpan dalam tanah, sebagian dapat mengisi akuifer, dan sebagian lainnya dapat bergerak kembali menuju mata air atau sungai.</p></div>
+<div class="term"><h4>Limpasan permukaan</h4><p>Limpasan permukaan terjadi ketika air bergerak di atas tanah menuju parit, sungai, dan danau. Limpasan meningkat ketika hujan turun sangat deras, tanah telah jenuh, lereng curam, atau permukaan tertutup aspal dan beton. Limpasan membantu mengalirkan air, tetapi jika terlalu besar dapat menimbulkan banjir.</p></div>
+<div class="term"><h4>Aliran air tanah</h4><p>Air yang meresap dapat tersimpan di lapisan batuan atau tanah yang mampu menampung dan meloloskan air, yang disebut akuifer. Air tanah bergerak perlahan mengikuti kondisi geologi dan perbedaan tekanan atau ketinggian. Pada tempat tertentu, air tanah dapat muncul sebagai mata air atau mengalir menuju sungai dan laut.</p></div>
+</div>
+<figure><svg viewBox="0 0 700 210" role="img" aria-label="Diagram tahapan utama siklus hidrologi"><rect width="700" height="210" rx="12" fill="#f0f9ff"/><g font-size="14" font-weight="700" text-anchor="middle"><rect x="18" y="40" width="135" height="54" rx="12" fill="#fde68a"/><text x="85" y="62" fill="#713f12">Evaporasi</text><text x="85" y="80" fill="#713f12">dan transpirasi</text><rect x="190" y="40" width="120" height="54" rx="12" fill="#cbd5e1"/><text x="250" y="72" fill="#1e293b">Kondensasi</text><rect x="350" y="40" width="120" height="54" rx="12" fill="#bfdbfe"/><text x="410" y="72" fill="#1e3a8a">Presipitasi</text><rect x="510" y="40" width="170" height="54" rx="12" fill="#bbf7d0"/><text x="595" y="62" fill="#14532d">Infiltrasi dan</text><text x="595" y="80" fill="#14532d">limpasan</text></g><g stroke="#64748b" stroke-width="3" fill="none"><path d="M153 67 H185 M310 67 H345 M470 67 H505"/><path d="M595 96 V145 H85 V100"/></g><path d="M176 61 l9 6 -9 6 M336 61 l9 6 -9 6 M496 61 l9 6 -9 6 M92 109 l-7 -9 -7 9" fill="none" stroke="#64748b" stroke-width="3"/><text x="350" y="178" font-size="15" text-anchor="middle" fill="#164e63" font-weight="700">Air kembali ke sungai, danau, laut, dan tanah</text></svg><figcaption>Skema sederhana tahapan siklus hidrologi; di alam, proses-proses ini dapat berlangsung bersamaan.</figcaption></figure>
+</div>
+
+<div class="material-card">
+<h3>3. Jenis-Jenis Siklus Hidrologi</h3>
+<div class="two-col">
+<div class="term"><h4>Siklus pendek</h4><p>Siklus pendek terjadi ketika air laut menguap, mengalami kondensasi, lalu turun kembali sebagai hujan ke laut. Pada jalur ini, air tidak melewati daratan. Siklus pendek menunjukkan bahwa sebagian air dapat kembali ke tempat asalnya tanpa terlebih dahulu mengalir melalui sungai atau tanah.</p><figure><svg viewBox="0 0 260 120" role="img" aria-label="Siklus pendek air laut"><rect width="260" height="120" rx="10" fill="#e0f2fe"/><path d="M0 76 Q65 66 130 76 T260 76 V120 H0Z" fill="#38bdf8"/><g fill="#94a3b8"><circle cx="105" cy="32" r="17"/><circle cx="128" cy="26" r="22"/><circle cx="151" cy="34" r="16"/></g><path d="M45 73 Q60 45 90 43 M170 45 Q205 50 210 72" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 4"/><text x="12" y="20" font-size="12" fill="#164e63">Uap air dan hujan</text><text x="85" y="105" font-size="13" fill="#fff" font-weight="700">Laut</text></svg></figure></div>
+<div class="term"><h4>Siklus sedang</h4><p>Siklus sedang terjadi ketika air laut menguap, uap air dibawa angin ke daratan, membentuk awan, kemudian turun sebagai hujan. Air hujan meresap ke tanah atau mengalir melalui sungai dan akhirnya kembali ke laut. Siklus ini menghubungkan wilayah laut dengan daratan dan menyediakan air bagi banyak ekosistem serta aktivitas manusia.</p><figure><svg viewBox="0 0 260 120" role="img" aria-label="Siklus sedang dari laut ke darat"><rect width="260" height="120" rx="10" fill="#e0f2fe"/><path d="M0 78 H85 V120 H0Z" fill="#38bdf8"/><path d="M85 78 L145 45 L195 80 L260 65 V120 H85Z" fill="#86efac"/><g fill="#94a3b8"><circle cx="120" cy="25" r="15"/><circle cx="141" cy="20" r="19"/><circle cx="162" cy="27" r="14"/></g><path d="M30 75 Q70 35 110 33 M165 35 Q205 42 220 70 M225 78 Q170 95 120 87" fill="none" stroke="#0284c7" stroke-width="3" stroke-dasharray="5 4"/><text x="15" y="105" font-size="12" fill="#fff">Laut</text><text x="150" y="108" font-size="12" fill="#14532d">Daratan</text></svg></figure></div>
+<div class="term"><h4>Siklus panjang</h4><p>Siklus panjang melibatkan proses yang lebih kompleks. Uap air dapat dibawa ke wilayah yang lebih dingin, mengalami kondensasi dan presipitasi berupa salju. Salju dapat menumpuk menjadi es atau gletser, lalu mencair dan mengalir melalui sungai menuju laut. Jalur ini berlangsung lama dan lebih menonjol di wilayah yang memiliki kondisi dingin atau pegunungan tinggi.</p><figure><svg viewBox="0 0 260 120" role="img" aria-label="Siklus panjang melalui salju dan pegunungan"><rect width="260" height="120" rx="10" fill="#e0f2fe"/><path d="M0 83 L70 20 L120 76 L175 30 L260 86 V120 H0Z" fill="#94a3b8"/><path d="M48 40 L70 20 L88 43 L72 38 L62 47Z M155 52 L175 30 L195 53 L176 47 L166 56Z" fill="#fff"/><path d="M0 98 Q65 85 120 100 T260 95 V120 H0Z" fill="#38bdf8"/><path d="M190 70 Q180 90 220 98" fill="none" stroke="#0284c7" stroke-width="4"/><text x="12" y="16" font-size="12" fill="#164e63">Salju mencair</text></svg></figure></div>
+</div>
+<div class="keypoint"><b>Perlu diingat:</b> pembagian siklus pendek, sedang, dan panjang merupakan penyederhanaan jalur peredaran air. Jalur yang terjadi dipengaruhi oleh letak wilayah, angin, suhu, bentuk muka bumi, dan kondisi atmosfer.</div>
+</div>
+
+<div class="material-card">
+<h3>4. Faktor yang Memengaruhi Siklus Hidrologi</h3>
+<p>Siklus hidrologi berlangsung di seluruh bumi, tetapi kecepatan dan jalur peredaran air berbeda-beda di setiap wilayah. Perbedaan ini dipengaruhi oleh kondisi iklim, bentuk permukaan bumi, sifat tanah, tutupan vegetasi, serta kegiatan manusia.</p>
+<div class="two-col">
+<div class="term"><h4>Energi matahari dan suhu</h4><p>Panas matahari menyediakan energi untuk penguapan. Suhu yang lebih tinggi umumnya meningkatkan potensi evaporasi jika air tersedia, meskipun kelembapan udara dan angin juga berpengaruh.</p></div>
+<div class="term"><h4>Angin dan kelembapan</h4><p>Angin memindahkan uap air dan awan, sedangkan kelembapan menunjukkan banyaknya uap air di udara. Keduanya memengaruhi pembentukan awan dan persebaran hujan.</p></div>
+<div class="term"><h4>Curah hujan</h4><p>Curah hujan menentukan jumlah air yang diterima suatu wilayah. Hujan dapat menambah simpanan air tanah dan debit sungai, tetapi hujan yang sangat deras juga dapat meningkatkan limpasan.</p></div>
+<div class="term"><h4>Jenis tanah dan batuan</h4><p>Tanah berpori dapat memudahkan air meresap, sedangkan permukaan yang padat atau kedap air membatasi infiltrasi. Retakan batuan dan susunan lapisan geologi turut menentukan pergerakan air tanah.</p></div>
+<div class="term"><h4>Relief dan kemiringan lereng</h4><p>Di lereng curam, air cenderung mengalir lebih cepat di permukaan. Pada daerah datar atau cekungan, air dapat terkumpul jika saluran pembuangan dan kemampuan resap tidak memadai.</p></div>
+<div class="term"><h4>Vegetasi dan aktivitas manusia</h4><p>Akar tumbuhan membantu menjaga struktur tanah dan vegetasi dapat memperlambat aliran air. Penebangan, pembangunan, dan perluasan permukaan beton dapat mengurangi resapan serta meningkatkan limpasan.</p></div>
+</div>
+</div>
+
+<div class="material-card">
+<h3>5. Hubungan Siklus Hidrologi dengan Kehidupan</h3>
+<p>Siklus hidrologi menjaga ketersediaan air tawar yang dibutuhkan manusia dan makhluk hidup. Hujan mengisi sungai, danau, waduk, serta cadangan air tanah. Air tersebut digunakan untuk minum, memasak, sanitasi, irigasi pertanian, peternakan, industri, pembangkit listrik, dan pemeliharaan ekosistem.</p>
+<p>Dalam pertanian, hujan membantu menyediakan air bagi tanaman, tetapi curah hujan yang terlalu sedikit dapat menghambat pertumbuhan dan menyebabkan kekeringan. Sebaliknya, hujan yang sangat deras dapat merusak tanaman, mengikis tanah, dan menyebabkan banjir. Oleh karena itu, pemahaman tentang pola hujan dan pergerakan air berguna dalam perencanaan pertanian, permukiman, dan pengelolaan sumber daya air.</p>
+<figure><svg viewBox="0 0 700 190" role="img" aria-label="Air digunakan untuk rumah tangga, pertanian dan alam"><rect width="700" height="190" rx="12" fill="#e0f2fe"/><path d="M0 125 Q160 105 320 130 T700 120 V190 H0Z" fill="#86efac"/><path d="M0 158 Q150 145 300 160 T700 155 V190 H0Z" fill="#38bdf8"/><g stroke="#92400e" stroke-width="4" fill="#fbbf24"><path d="M60 105 V70 H105 V105"/><path d="M52 70 L82 48 L113 70Z"/></g><g stroke="#166534" stroke-width="4"><path d="M270 130 V88 M300 130 V88 M330 130 V88"/></g><g fill="#22c55e"><ellipse cx="260" cy="96" rx="13" ry="7"/><ellipse cx="280" cy="86" rx="13" ry="7"/><ellipse cx="290" cy="96" rx="13" ry="7"/><ellipse cx="310" cy="86" rx="13" ry="7"/><ellipse cx="320" cy="96" rx="13" ry="7"/></g><g fill="#164e63" font-size="15" font-weight="700"><text x="42" y="28">Rumah tangga</text><text x="250" y="28">Pertanian</text><text x="490" y="28">Sungai dan ekosistem</text></g></svg><figcaption>Air dari siklus hidrologi menunjang kebutuhan manusia, produksi pangan, dan keseimbangan lingkungan.</figcaption></figure>
+</div>
+
+<div class="material-card">
+<h3>6. Gangguan Siklus Hidrologi dan Dampaknya</h3>
+<div class="two-col">
+<div class="term"><h4>Banjir dan genangan</h4><p>Hujan deras, berkurangnya area resapan, penyempitan sungai, dan saluran yang tersumbat dapat membuat air terkumpul lebih cepat daripada kemampuan wilayah mengalirkannya. Dampaknya dapat berupa gangguan transportasi, kerusakan rumah, kerusakan lahan pertanian, dan risiko kesehatan.</p></div>
+<div class="term"><h4>Kekeringan</h4><p>Periode tanpa hujan yang panjang dapat mengurangi pasokan air sungai, waduk, dan tanah. Jika kebutuhan air tetap tinggi, masyarakat dan pertanian dapat mengalami kekurangan air. Pengelolaan cadangan dan penggunaan air yang hemat membantu mengurangi dampak tersebut.</p></div>
+<div class="term"><h4>Erosi tanah</h4><p>Aliran permukaan yang kuat dapat mengikis lapisan tanah atas dan membawa sedimen ke sungai. Erosi dapat mengurangi kesuburan tanah serta meningkatkan pendangkalan sungai dan waduk. Vegetasi penutup dan pengelolaan lereng dapat membantu menekan erosi.</p></div>
+<div class="term"><h4>Pencemaran air</h4><p>Air hujan dapat membawa sampah, minyak, pupuk, pestisida, dan bahan pencemar lain ke sungai atau meresap ke tanah. Pencemaran menurunkan kualitas air dan mengganggu kesehatan manusia serta ekosistem. Pengolahan limbah dan perlindungan sumber air sangat penting.</p></div>
+</div>
+</div>
+
+<div class="material-card">
+<h3>7. Upaya Menjaga Keseimbangan Siklus Hidrologi</h3>
+<p>Keseimbangan siklus hidrologi dapat didukung melalui tindakan sederhana maupun pengelolaan wilayah. Menjaga hutan dan ruang hijau membantu mempertahankan struktur tanah serta memperlambat aliran permukaan. Membuat sumur resapan, biopori, taman hujan, dan permukaan yang dapat menyerap air juga dapat membantu air hujan masuk ke tanah, jika sesuai dengan kondisi setempat.</p>
+<p>Selain itu, masyarakat perlu menjaga sungai dan saluran drainase agar tidak tersumbat sampah, menggunakan air secara hemat, menampung air hujan bila memungkinkan, serta mencegah limbah masuk ke sumber air. Di tingkat wilayah, tata ruang yang memperhatikan daerah aliran sungai, kawasan resapan, dan risiko banjir penting untuk mengurangi kerusakan lingkungan.</p>
+<div class="keypoint"><b>Contoh tindakan siswa:</b> tidak membuang sampah ke selokan, merawat tanaman, menghemat air, dan mengamati apakah halaman sekolah memiliki area resapan atau justru didominasi permukaan beton.</div>
+</div>
+
+<div class="material-card">
+<h3>8. Istilah Penting yang Perlu Diingat</h3>
+<div class="two-col">
+<div class="term"><b>Hidrologi</b><p>Ilmu yang mempelajari air di bumi, termasuk keberadaan, persebaran, dan pergerakannya.</p></div>
+<div class="term"><b>Evapotranspirasi</b><p>Gabungan proses evaporasi dari permukaan dan transpirasi dari tumbuhan.</p></div>
+<div class="term"><b>Presipitasi</b><p>Jatuhnya air dari atmosfer ke permukaan bumi, misalnya hujan.</p></div>
+<div class="term"><b>Infiltrasi</b><p>Masuknya air dari permukaan ke dalam tanah.</p></div>
+<div class="term"><b>Perkolasi</b><p>Gerakan air ke lapisan tanah yang lebih dalam.</p></div>
+<div class="term"><b>Limpasan</b><p>Air yang mengalir di permukaan menuju saluran dan badan air.</p></div>
+<div class="term"><b>Akuifer</b><p>Lapisan batuan atau material geologi yang dapat menyimpan dan mengalirkan air tanah.</p></div>
+<div class="term"><b>Daerah aliran sungai (DAS)</b><p>Wilayah daratan yang mengumpulkan dan mengalirkan air menuju sungai utama beserta anak-anak sungainya.</p></div>
+</div>
+</div>
+
+<div class="material-card">
+<h3>9. Pertanyaan Diskusi Setelah Membaca Materi</h3>
+<ol>
+<li>Jelaskan dengan bahasamu sendiri apa yang dimaksud dengan siklus hidrologi.</li>
+<li>Apa perbedaan evaporasi dan transpirasi? Berikan masing-masing satu contoh.</li>
+<li>Mengapa hujan yang turun di daratan dapat kembali ke laut?</li>
+<li>Jelaskan perbedaan siklus pendek, sedang, dan panjang.</li>
+<li>Bagaimana vegetasi memengaruhi infiltrasi dan limpasan permukaan?</li>
+<li>Mengapa daerah perkotaan yang didominasi beton dapat lebih rentan terhadap genangan?</li>
+<li>Sebutkan tiga tindakan yang dapat dilakukan untuk menjaga ketersediaan air di lingkungan sekitar.</li>
+</ol>
+</div>
+</section>
+
+<section id="discovery">
+<div class="section-title"><div><h2>🔬 Discovery Learning</h2><p>Belajar melalui proses menemukan konsep.</p></div></div>
+<div class="card grid">
+<div class="mini"><h3>1. Stimulation</h3><p>Amati fenomena hujan, sungai, genangan, atau kekeringan di lingkungan sekitar.</p></div>
+<div class="mini"><h3>2. Problem Statement</h3><p>Rumuskan pertanyaan tentang penyebab dan proses terjadinya fenomena tersebut.</p></div>
+<div class="mini"><h3>3. Data Collection</h3><p>Kumpulkan informasi dari bahan ajar, data, hasil pengamatan, dan sumber yang relevan.</p></div>
+<div class="mini"><h3>4. Data Processing</h3><p>Bandingkan data dan cari hubungan antara curah hujan, kondisi lahan, infiltrasi, dan limpasan.</p></div>
+<div class="mini"><h3>5. Verification</h3><p>Periksa apakah hasil temuan sesuai dengan konsep hidrologi yang dipelajari.</p></div>
+<div class="mini"><h3>6. Generalization</h3><p>Rumuskan kesimpulan umum berdasarkan hasil pengamatan dan analisis kelompok.</p></div>
+</div>
+</section>
+
+<section id="geocase">
+<div class="section-title"><div><h2>🌏 Studi Kasus Siklus Hidrologi</h2><p>Studi kasus hidrologi terpadu.</p></div></div>
+<div class="card">
+<h3>Kasus: Hujan Lebat dan Genangan di Permukiman</h3>
+<p>Suatu wilayah mengalami hujan lebat dalam waktu cukup lama. Pada saat yang sama, sebagian besar permukaan lahan tertutup bangunan dan jalan. Setelah hujan berlangsung, genangan air muncul di beberapa tempat.</p>
+<div class="concept"><div>🌧️ Hujan Lebat<br><small>Presipitasi</small></div><span class="arrow">+</span><div>🏙️ Permukaan Kedap Air<br><small>Limpasan meningkat</small></div></div>
+<p><b>Temukan penjelasannya:</b></p>
+<ul><li>Mengapa genangan dapat muncul setelah hujan lebat?</li><li>Bagaimana kondisi permukaan lahan memengaruhi infiltrasi?</li><li>Upaya apa yang dapat dilakukan untuk mengurangi limpasan dan genangan?</li></ul>
+<div class="callout"><b>Prinsip:</b> proses hidrologi dipengaruhi oleh hubungan antara air, kondisi permukaan, tanah, vegetasi, dan aktivitas manusia.</div>
+</div>
+</section>
+<section id="evaluasi">
+<div class="section-title"><div><h2>📝 Evaluasi</h2><p>Kerjakan secara individu setelah proses penemuan konsep. Setiap jawaban benar bernilai 10 (nilai maksimal 100).</p></div></div>
+<div class="card"><div class="progress"><div id="prog"></div></div><form id="quiz">
+<div class="question"><b>1. Ilmu yang mempelajari air di bumi disebut...</b><label><input type="radio" name="q1" value="a"> a. Geologi</label><label><input type="radio" name="q1" value="b"> b. Hidrologi</label><label><input type="radio" name="q1" value="c"> c. Klimatologi</label><label><input type="radio" name="q1" value="d"> d. Pedologi</label></div>
+<div class="question"><b>2. Proses perubahan air menjadi uap akibat pemanasan disebut...</b><label><input type="radio" name="q2" value="a"> a. Evaporasi</label><label><input type="radio" name="q2" value="b"> b. Infiltrasi</label><label><input type="radio" name="q2" value="c"> c. Presipitasi</label><label><input type="radio" name="q2" value="d"> d. Kondensasi</label></div>
+<div class="question"><b>3. Jatuhnya air dari atmosfer ke permukaan bumi disebut...</b><label><input type="radio" name="q3" value="a"> a. Evaporasi</label><label><input type="radio" name="q3" value="b"> b. Infiltrasi</label><label><input type="radio" name="q3" value="c"> c. Presipitasi</label><label><input type="radio" name="q3" value="d"> d. Transpirasi</label></div>
+<div class="question"><b>4. Wilayah dengan curah hujan 120 mm dan banyak permukaan bangunan cenderung memiliki...</b><label><input type="radio" name="q4" value="a"> a. Limpasan tinggi</label><label><input type="radio" name="q4" value="b"> b. Evaporasi nol</label><label><input type="radio" name="q4" value="c"> c. Infiltrasi selalu tinggi</label><label><input type="radio" name="q4" value="d"> d. Tidak ada aliran air</label></div>
+<div class="question"><b>5. Tahap Discovery Learning ketika siswa mengumpulkan informasi disebut...</b><label><input type="radio" name="q5" value="a"> a. Stimulation</label><label><input type="radio" name="q5" value="b"> b. Data Collection</label><label><input type="radio" name="q5" value="c"> c. Verification</label><label><input type="radio" name="q5" value="d"> d. Generalization</label></div>
+<div class="question"><b>6. Jika vegetasi berkurang dan permukaan lahan semakin tertutup bangunan, dampak yang mungkin terjadi adalah...</b><label><input type="radio" name="q6" value="a"> a. Limpasan permukaan cenderung meningkat</label><label><input type="radio" name="q6" value="b"> b. Air hujan tidak pernah mengalir</label><label><input type="radio" name="q6" value="c"> c. Semua air langsung menjadi air tanah</label><label><input type="radio" name="q6" value="d"> d. Presipitasi berhenti</label></div>
+<div class="question"><b>7. Proses masuknya air hujan ke dalam pori-pori tanah disebut...</b><label><input type="radio" name="q7" value="a"> a. Kondensasi</label><label><input type="radio" name="q7" value="b"> b. Infiltrasi</label><label><input type="radio" name="q7" value="c"> c. Adveksi</label><label><input type="radio" name="q7" value="d"> d. Evaporasi</label></div>
+<div class="question"><b>8. Pelepasan uap air dari tumbuhan, terutama melalui daun, disebut...</b><label><input type="radio" name="q8" value="a"> a. Transpirasi</label><label><input type="radio" name="q8" value="b"> b. Presipitasi</label><label><input type="radio" name="q8" value="c"> c. Perkolasi</label><label><input type="radio" name="q8" value="d"> d. Limpasan</label></div>
+<div class="question"><b>9. Pada siklus hidrologi, proses kondensasi berperan dalam...</b><label><input type="radio" name="q9" value="a"> a. Mengalirkan air di permukaan</label><label><input type="radio" name="q9" value="b"> b. Meresapkan air ke tanah</label><label><input type="radio" name="q9" value="c"> c. Mengubah uap air menjadi butiran air pembentuk awan</label><label><input type="radio" name="q9" value="d"> d. Mengubah air menjadi uap</label></div>
+<div class="question"><b>10. Salah satu upaya untuk membantu meningkatkan resapan air hujan di lingkungan adalah...</b><label><input type="radio" name="q10" value="a"> a. Menutup seluruh tanah dengan beton</label><label><input type="radio" name="q10" value="b"> b. Menebang pohon di sekitar rumah</label><label><input type="radio" name="q10" value="c"> c. Membuang sampah ke saluran air</label><label><input type="radio" name="q10" value="d"> d. Menanam pohon dan membuat area resapan</label></div>
+<button class="btn" type="button" onclick="grade()">Periksa Jawaban</button> <button class="btn secondary" type="reset" onclick="resetQuiz()">Ulangi</button><div id="result" class="score" style="margin-top:15px"></div>
+</form></div></section>
+<section id="refleksi">
+<div class="section-title"><div><h2>💭 Refleksi</h2><p>Jawab dengan jujur berdasarkan pengalaman belajar.</p></div></div>
+<div class="card">
+<label>1. Konsep hidrologi apa yang paling saya pahami?</label><textarea></textarea>
+<label>2. Konsep hidrologi apa yang masih membingungkan?</label><textarea></textarea>
+<label>3. Apa yang saya temukan dari proses Discovery Learning?</label><textarea></textarea>
+<label>4. Bagaimana proses hidrologi berkaitan dengan kehidupan manusia?</label><textarea></textarea>
+<button class="btn green" onclick="window.print()">Cetak / Simpan Refleksi</button>
+</div>
+</section>
+</main>
+
+<footer>
+<b>Siklus Hidrologi</b><br>
+Bahan ajar interaktif Geografi — Hidrologi berbasis Discovery Learning<br>
+<small>Produk pembelajaran dapat dikembangkan dan disesuaikan dengan kebutuhan kelas.</small>
+</footer>
+
+<script>
+function tab(group,id,btn){
+ document.querySelectorAll('#'+group+' .tab-panel').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('#'+group+' .tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active'); btn.classList.add('active');
+}
+function grade(){
+ const key={q1:'b',q2:'a',q3:'c',q4:'a',q5:'b',q6:'a',q7:'b',q8:'a',q9:'c',q10:'d'};
+ let score=0,total=Object.keys(key).length;
+ for(const q in key){const a=document.querySelector('input[name="'+q+'"]:checked');if(a&&a.value===key[q])score++;}
+ document.getElementById('result').textContent='Benar: '+score+' dari '+total+' soal • Nilai: '+(score*10)+' / 100';
+ document.getElementById('prog').style.width=(score/total*100)+'%';
+}
+function resetQuiz(){setTimeout(()=>{document.getElementById('result').textContent='';document.getElementById('prog').style.width='0'},20)}
+</script>
+
+<section class="gx-lab" id="interactive-lab">
+<div class="gx-card"><span class="gx-chip">LAB HIDROLOGI INTERAKTIF</span><h2 class="gx-title" style="font-size:1.45rem">Simulasi Siklus Hidrologi</h2><p class="gx-muted">Gunakan simulasi untuk mengamati hubungan kelembapan, hujan, dan aliran permukaan sebagai bagian dari proses penemuan konsep.</p></div>
+<div class="gx-grid" style="margin-top:14px">
+<div class="gx-card"><h3 class="gx-title">🌧️ Simulasi Hujan</h3><label for="humidity">Kelembapan: <b><span id="humidityVal">55</span>%</b></label><input id="humidity" type="range" min="20" max="100" value="55" style="width:100%;margin:12px 0"><svg id="rainSvg" class="gx-svg" viewBox="0 0 500 300"><rect width="500" height="300" fill="#e0f2fe"/><circle cx="420" cy="55" r="32" fill="#facc15"/><g id="cloud"><circle cx="205" cy="105" r="48" fill="#64748b"/><circle cx="260" cy="95" r="62" fill="#64748b"/><circle cx="325" cy="110" r="45" fill="#64748b"/><rect x="190" y="105" width="150" height="55" rx="28" fill="#64748b"/></g><g id="rainDrops"></g><path d="M0 245 Q125 220 250 245 T500 245 V300 H0Z" fill="#86efac"/><text id="rainStatus" x="20" y="275" font-size="17" font-weight="800" fill="#0f172a">Hujan: sedang</text></svg><div id="rainFeedback" class="gx-feedback"></div></div>
+<div class="gx-card"><h3 class="gx-title">💧 Tantangan Penemuan</h3><p>Perhatikan simulasi, lalu jawab: apa hubungan antara kelembapan dan intensitas hujan dalam model sederhana ini?</p><button class="gx-btn" id="numberBtn" type="button">Acak Pertanyaan</button><div id="numberResult" class="gx-feedback"></div><div class="callout">Petunjuk: bandingkan perubahan nilai kelembapan dengan perubahan jumlah titik hujan pada simulasi.</div></div>
+</div></section>
+<script>
+(function(){
+const root=document.getElementById('interactive-lab'); if(!root)return;
+const humidity=document.getElementById('humidity'), humidityVal=document.getElementById('humidityVal'), rainDrops=document.getElementById('rainDrops'), rainStatus=document.getElementById('rainStatus'), rf=document.getElementById('rainFeedback');
+function particle(parent,cx,cy,r,fill,cls){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r);c.setAttribute('fill',fill);if(cls)c.setAttribute('class',cls);parent.appendChild(c);return c}
+let timer;
+function render(){let h=Number(humidity.value);humidityVal.textContent=h;let intensity=h<45?'ringan':h<70?'sedang':'lebat';rainStatus.textContent='Hujan: '+intensity;rf.textContent=intensity==='lebat'?'Kelembapan tinggi → simulasi hujan lebih lebat.':intensity==='sedang'?'Kondisi sedang → simulasi hujan sedang.':'Kelembapan lebih rendah → simulasi hujan lebih ringan.';clearInterval(timer);rainDrops.innerHTML='';let count=Math.round(6+h/100*34);for(let i=0;i<count;i++)particle(rainDrops,195+Math.random()*145,160+Math.random()*60,2,'#2563eb','gx-rise');timer=setInterval(()=>[...rainDrops.children].forEach(d=>{let y=Number(d.getAttribute('cy'))+7;if(y>240){y=160+Math.random()*15;d.setAttribute('cx',195+Math.random()*145)}d.setAttribute('cy',y)}),80)}
+humidity.addEventListener('input',render);render();
+document.getElementById('numberBtn').addEventListener('click',()=>{let q=['Apa yang berubah ketika kelembapan dinaikkan?','Apa hubungan kelembapan dengan hujan pada simulasi?','Apa yang dapat kamu simpulkan dari pola simulasi?'][Math.floor(Math.random()*3)];document.getElementById('numberResult').textContent=q});
+})();
+</script>
+</body>
+</html>
